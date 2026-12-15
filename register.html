@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7mamy.ma | تسجيل حمامة جديدة</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      background-color: #ffffff;
+      padding: 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    nav a.active, nav a:hover {
+      background-color: #eff6ff;
+    }
+    .container {
+      max-width: 650px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .form-card {
+      background-color: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    }
+    .form-card h2 {
+      font-size: 1.25rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+    .form-group {
+      margin-bottom: 1rem;
+    }
+    label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 0.35rem;
+      font-size: 0.92rem;
+      color: #1e293b;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      background-color: #ffffff;
+    }
+    .parent-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+    }
+    .parent-row input {
+      flex: 1;
+    }
+    .btn-bdoun {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border: 1px solid #cbd5e1;
+      padding: 0.7rem 0.9rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      white-space: nowrap;
+      font-size: 0.88rem;
+    }
+    .btn-bdoun:hover {
+      background-color: #cbd5e1;
+    }
+    .btn-submit {
+      width: 100%;
+      background-color: #16a34a;
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: bold;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .msg {
+      margin-top: 1rem;
+      padding: 0.8rem;
+      border-radius: 8px;
+      display: none;
+      font-size: 0.92rem;
+    }
+    .msg.success {
+      display: block;
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>7mamy.ma</h1>
+    <p>تسجيل حمامة جديدة وتوثيق رقم الحلقة والنسب</p>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="register.html" class="active">تسجيل حمامة</a>
+    <a href="birds.html">سجل الحمام</a>
+  </nav>
+
+  <div class="container">
+    <div class="form-card">
+      <h2>استمارة تسجيل حمامة</h2>
+
+      <form id="birdForm" onsubmit="saveBird(event)">
+        <div class="form-group">
+          <label for="ringCode">رقم الحلقة / الترقيم *</label>
+          <input type="text" id="ringCode" required placeholder="مثال: MA-2026-003" />
+        </div>
+
+        <div class="form-group">
+          <label for="breed">السلالة / النوع *</label>
+          <input type="text" id="breed" required placeholder="مثال: زاجل، عنبر، بلدي..." />
+        </div>
+
+        <div class="form-group">
+          <label for="sex">الجنس *</label>
+          <select id="sex" required>
+            <option value="">اختر الجنس</option>
+            <option value="ذكر">ذكر</option>
+            <option value="أنثى">أنثى</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="father">رقم الأب (أو اكتب "بدون")</label>
+          <div class="parent-row">
+            <input type="text" id="father" placeholder="رقم حلقة الأب أو بدون" />
+            <button type="button" class="btn-bdoun" onclick="setBdoun('father')">بدون</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="mother">رقم الأم (أو اكتب "بدون")</label>
+          <div class="parent-row">
+            <input type="text" id="mother" placeholder="رقم حلقة الأم أو بدون" />
+            <button type="button" class="btn-bdoun" onclick="setBdoun('mother')">بدون</button>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="city">المدينة / المنطقة</label>
+          <input type="text" id="city" placeholder="مثال: مراكش، الحوز..." />
+        </div>
+
+        <button type="submit" class="btn-submit">حفظ تسجيل الحمامة</button>
+      </form>
+
+      <div id="statusMsg" class="msg"></div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 7mamy.ma - منصة مربي الحمام
+  </footer>
+
+  <script>
+    function setBdoun(fieldId) {
+      document.getElementById(fieldId).value = "بدون";
+    }
+
+    function saveBird(event) {
+      event.preventDefault();
+
+      const ringCode = document.getElementById("ringCode").value.trim();
+      const breed = document.getElementById("breed").value.trim();
+      const sex = document.getElementById("sex").value;
+      const fatherVal = document.getElementById("father").value.trim();
+      const motherVal = document.getElementById("mother").value.trim();
+      const cityVal = document.getElementById("city").value.trim();
+
+      const bird = {
+        ringCode,
+        breed,
+        sex,
+        father: fatherVal === "" ? "بدون" : fatherVal,
+        mother: motherVal === "" ? "بدون" : motherVal,
+        city: cityVal === "" ? "غير محددة" : cityVal
+      };
+
+      const saved = JSON.parse(localStorage.getItem("7mamy_birds") || "[]");
+      saved.unshift(bird);
+      localStorage.setItem("7mamy_birds", JSON.stringify(saved));
+
+      const msg = document.getElementById("statusMsg");
+      msg.className = "msg success";
+      msg.textContent = `تم تسجيل الحمامة برقم (${bird.ringCode}) بنجاح — الأب: ${bird.father} | الأم: ${bird.mother}`;
+
+      document.getElementById("birdForm").reset();
+    }
+  </script>
+
+</body>
+</html>
