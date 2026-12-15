@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>7mamy.ma | منصة تسجيل وترقيم الحمام</title>
+  <title>7mamy.ma | منصة ترقيم الحمام بالمغرب</title>
   <style>
     * {
       box-sizing: border-box;
@@ -12,137 +12,250 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     body {
-      background-color: #f4f6f9;
-      color: #1e293b;
+      background-color: #163a2b;
+      color: #ecfdf5;
       line-height: 1.6;
     }
     header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
-      color: #ffffff;
-      padding: 1.2rem 1rem;
-      text-align: center;
+      background-color: #112e22;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.9rem 1.2rem;
     }
-    header h1 {
-      font-size: 1.8rem;
-      margin-bottom: 0.3rem;
-    }
-    header p {
-      font-size: 0.95rem;
-      color: #cbd5e1;
-    }
-    nav {
-      display: flex;
-      justify-content: center;
-      gap: 0.8rem;
-      background-color: #ffffff;
-      padding: 0.7rem;
-      border-bottom: 1px solid #e2e8f0;
-      flex-wrap: wrap;
-    }
-    nav a {
-      text-decoration: none;
-      color: #1e3a8a;
-      font-weight: 600;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
-    }
-    nav a.active, nav a:hover {
-      background-color: #eff6ff;
-    }
-    .container {
-      max-width: 800px;
-      margin: 1.5rem auto;
-      padding: 0 1rem;
-    }
-    .hero-box {
-      background-color: #ffffff;
-      padding: 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-      text-align: center;
-      margin-bottom: 1.5rem;
-    }
-    .hero-box h2 {
-      font-size: 1.3rem;
-      margin-bottom: 0.5rem;
-      color: #0f172a;
-    }
-    .hero-box p {
-      color: #475569;
-      font-size: 0.95rem;
-      margin-bottom: 1.2rem;
-    }
-    .search-bar {
-      display: flex;
-      gap: 0.5rem;
-      max-width: 500px;
-      margin: 0 auto 1rem auto;
-    }
-    .search-bar input {
-      flex: 1;
-      padding: 0.75rem;
-      border: 1px solid #cbd5e1;
-      border-radius: 8px;
-      font-size: 0.95rem;
-    }
-    .search-bar button {
-      background-color: #1e3a8a;
-      color: #ffffff;
-      border: none;
-      padding: 0 1.2rem;
-      border-radius: 8px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    .btn-primary {
-      display: inline-block;
-      background-color: #16a34a;
-      color: #ffffff;
-      text-decoration: none;
-      padding: 0.75rem 1.4rem;
-      border-radius: 8px;
-      font-weight: bold;
-      font-size: 0.95rem;
-    }
-    .section-title {
-      font-size: 1.15rem;
-      margin-bottom: 0.8rem;
-      color: #0f172a;
-    }
-    .bird-card {
-      background-color: #ffffff;
-      border-radius: 10px;
-      padding: 1rem;
-      margin-bottom: 0.9rem;
-      border: 1px solid #e2e8f0;
+    .nav-wrap {
+      max-width: 1120px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       align-items: center;
       flex-wrap: wrap;
       gap: 0.8rem;
     }
-    .bird-info h3 {
-      font-size: 1.05rem;
-      color: #1e3a8a;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
     }
-    .bird-info p {
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: #ffffff;
+    }
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #a7f3d0;
+    }
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+    }
+    nav a, .btn-account {
+      text-decoration: none;
+      color: #e2e8f0;
+      font-size: 0.86rem;
+      font-weight: 600;
+      padding: 0.38rem 0.75rem;
+      border-radius: 7px;
+      border: 1px solid transparent;
+      background: transparent;
+      cursor: pointer;
+    }
+    nav a:hover, nav a.active {
+      background-color: rgba(255, 255, 255, 0.1);
+      color: #ffffff;
+    }
+    .btn-account {
+      border-color: rgba(255, 255, 255, 0.25);
+      background-color: rgba(255, 255, 255, 0.06);
+      color: #ffffff;
+    }
+    .container {
+      max-width: 1120px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.25fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    @media (max-width: 820px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .card {
+      background-color: #1f4c39;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.3rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+    }
+    .card-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+    .card-sub {
+      text-align: center;
       font-size: 0.88rem;
-      color: #475569;
+      color: #d1fae5;
+      margin-bottom: 1.1rem;
     }
-    .badge {
-      background-color: #e0f2fe;
-      color: #0369a1;
-      padding: 0.3rem 0.7rem;
-      border-radius: 20px;
+    .form-group {
+      margin-bottom: 0.75rem;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+    @media (max-width: 560px) {
+      .row-3, .row-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 0.25rem;
+    }
+    input, select {
+      width: 100%;
+      padding: 0.6rem 0.7rem;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
+    }
+    .parent-box {
+      display: flex;
+      gap: 0.35rem;
+    }
+    .parent-box input {
+      flex: 1;
+    }
+    .btn-bdoun {
+      background-color: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      border-radius: 8px;
+      padding: 0 0.65rem;
       font-size: 0.8rem;
-      font-weight: bold;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-search {
+      width: 100%;
+      background-color: #f59e0b;
+      color: #ffffff;
+      border: none;
+      padding: 0.72rem;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.4rem;
+    }
+    .btn-save {
+      width: 100%;
+      background-color: #10b981;
+      color: #ffffff;
+      border: none;
+      padding: 0.78rem;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.5rem;
+    }
+    .stat-pill {
+      margin-top: 0.85rem;
+      background-color: rgba(17, 46, 34, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 8px;
+      padding: 0.55rem;
+      text-align: center;
+      font-size: 0.84rem;
+      color: #a7f3d0;
+    }
+    .result-box {
+      margin-top: 0.85rem;
+      background-color: #143628;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 8px;
+      padding: 0.75rem;
+      font-size: 0.86rem;
+      display: none;
+    }
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.2rem;
+      margin-top: 1.4rem;
+    }
+    @media (max-width: 820px) {
+      .sections-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    .item-row {
+      background-color: #153829;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 9px;
+      padding: 0.75rem;
+      margin-bottom: 0.65rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.6rem;
+      font-size: 0.86rem;
+    }
+    .tag {
+      background-color: #10b981;
+      color: #06281c;
+      font-weight: 800;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+      font-size: 0.78rem;
+      white-space: nowrap;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 50;
+    }
+    .modal-card {
+      background-color: #1f4c39;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 14px;
+      padding: 1.3rem;
+      width: 100%;
+      max-width: 420px;
     }
     footer {
       text-align: center;
-      padding: 1.5rem 1rem;
-      color: #64748b;
-      font-size: 0.85rem;
+      padding: 1.4rem 1rem;
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       margin-top: 2rem;
     }
   </style>
@@ -150,78 +263,322 @@
 <body>
 
   <header>
-    <h1>7mamy.ma</h1>
-    <p>منصة تسجيل وترقيم الحمام وتوثيق السلالات للمربين</p>
+    <div class="nav-wrap">
+      <div class="brand">
+        <div>
+          <div class="brand-title">7mamy.ma</div>
+          <div class="brand-sub">منصة ترقيم الحمام بالمغرب</div>
+        </div>
+      </div>
+
+      <nav>
+        <a href="index.html" class="active">الرئيسية</a>
+        <a href="register.html">تسجيل حمامة</a>
+        <a href="birds.html">سجل الحمام</a>
+        <a href="#shopSection">التسوق</a>
+        <a href="#diarySection">يوميات المربين</a>
+        <button type="button" class="btn-account" onclick="openAccountModal()">حسابي</button>
+      </nav>
+    </div>
   </header>
 
-  <nav>
-    <a href="index.html" class="active">الرئيسية</a>
-    <a href="register.html">تسجيل حمامة</a>
-    <a href="birds.html">سجل الحمام</a>
-  </nav>
-
   <div class="container">
-    <div class="hero-box">
-      <h2>قلّب برقم الحلقة أو سجّل حمامك دابا</h2>
-      <p>وثّق كل حمامة برقم خاص، سجل السلالة والمدينة، واختار الأبوين أو "بدون" إلى ما كانوش معروفين.</p>
-      
-      <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="أدخل رقم الحمامة (مثال: MA-2026-001)" />
-        <button onclick="searchBird()">بحث</button>
+    <div class="main-grid">
+
+      <!-- البطاقة اليسرى: البحث برقم الخاتم -->
+      <div class="card">
+        <h2 class="card-title">لقيتي حمامة؟ ابحث برقم الخاتم</h2>
+        <p class="card-sub">أدخل رقم الخاتم لمعرفة صاحب الحمامة والتواصل معه فوراً</p>
+
+        <div class="form-group">
+          <label for="searchRing">رقم الخاتم (الرقم التسلسلي)</label>
+          <input type="text" id="searchRing" placeholder="مثال: 3945 أو MA-2026-001" />
+        </div>
+
+        <div class="row-2 form-group">
+          <div>
+            <label for="searchColor">لون الخاتم</label>
+            <select id="searchColor">
+              <option value="">أي لون</option>
+              <option value="أخضر">أخضر</option>
+              <option value="أزرق">أزرق</option>
+              <option value="أحمر">أحمر</option>
+              <option value="أسود">أسود</option>
+            </select>
+          </div>
+          <div>
+            <label for="searchYear">سنة الخاتم</label>
+            <input type="text" id="searchYear" placeholder="مثال: 2026/2027" />
+          </div>
+        </div>
+
+        <button type="button" class="btn-search" onclick="quickSearch()">بحث سريع بالرقم</button>
+
+        <div id="searchResult" class="result-box"></div>
+
+        <div class="stat-pill">
+          أكثر من 15,000 حمامة مسجلة في المغرب
+        </div>
       </div>
 
-      <a href="register.html" class="btn-primary">+ تسجيل حمامة جديدة</a>
+      <!-- البطاقة اليمنى: تسجيل حمامة جديدة -->
+      <div class="card">
+        <h2 class="card-title">تسجيل حمامة جديدة</h2>
+        <p class="card-sub">احم حمامك من الضياع وسجل معلوماتها مجاناً</p>
+
+        <form id="homeForm" onsubmit="handleHomeRegister(event)">
+          <div class="form-group">
+            <label for="birdName">اسم الحمامة</label>
+            <input type="text" id="birdName" placeholder="مثال: البرق، السلطان، السهم..." />
+          </div>
+
+          <div class="row-3 form-group">
+            <div>
+              <label for="ringColor">لون الخاتم</label>
+              <select id="ringColor">
+                <option value="أخضر">أخضر</option>
+                <option value="أزرق">أزرق</option>
+                <option value="أحمر">أحمر</option>
+                <option value="أسود">أسود</option>
+              </select>
+            </div>
+            <div>
+              <label for="ringYear">سنة الخاتم</label>
+              <input type="text" id="ringYear" placeholder="مثال: 2026" />
+            </div>
+            <div>
+              <label for="ringSerial">رقم الخاتم *</label>
+              <input type="text" id="ringSerial" required placeholder="مثال: 3945" />
+            </div>
+          </div>
+
+          <div class="row-2 form-group">
+            <div>
+              <label for="cityInput">المدينة / الإقليم</label>
+              <input type="text" id="cityInput" placeholder="مثال: مراكش، الحوز..." />
+            </div>
+            <div>
+              <label for="breedInput">نوع / سلالة الحمامة *</label>
+              <input type="text" id="breedInput" required placeholder="مثال: زاجل، زينة..." />
+            </div>
+          </div>
+
+          <div class="row-2 form-group">
+            <div>
+              <label for="fatherInput">رقم الأب (أو بدون)</label>
+              <div class="parent-box">
+                <input type="text" id="fatherInput" placeholder="رقم الأب أو بدون" />
+                <button type="button" class="btn-bdoun" onclick="fillBdoun('fatherInput')">بدون</button>
+              </div>
+            </div>
+            <div>
+              <label for="motherInput">رقم الأم (أو بدون)</label>
+              <div class="parent-box">
+                <input type="text" id="motherInput" placeholder="رقم الأم أو بدون" />
+                <button type="button" class="btn-bdoun" onclick="fillBdoun('motherInput')">بدون</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="phoneInput">رقم الهاتف / واتساب للتواصل</label>
+            <input type="text" id="phoneInput" placeholder="مثال: 06XXXXXXXX" />
+          </div>
+
+          <button type="submit" class="btn-save">حفظ وتسجيل الحمامة</button>
+        </form>
+
+        <div id="saveResult" class="result-box"></div>
+      </div>
+
     </div>
 
-    <h3 class="section-title">آخر الحمام المسجّل (نماذج تجريبية)</h3>
+    <!-- قسم التسوق وقسم يوميات المربين -->
+    <div class="sections-grid">
+      <div id="shopSection" class="card">
+        <h3 class="card-title" style="font-size: 1.15rem; text-align: right;">التسوق (مستلزمات الحمام)</h3>
+        <p class="card-sub" style="text-align: right;">خواتم مرقّمة، أعلاف، ومستلزمات تربية</p>
 
-    <div id="birdsList">
-      <div class="bird-card" data-code="MA-2026-001">
-        <div class="bird-info">
-          <h3>رقم الحلقة: MA-2026-001</h3>
-          <p>السلالة: زاجل | الجنس: ذكر | المدينة: مراكش</p>
-          <p>الأب: MA-2024-112 | الأم: بدون</p>
+        <div class="item-row">
+          <div>
+            <strong>خواتم ترقيم ملونة (50 خاتم)</strong>
+            <div style="color:#d1fae5; font-size:0.8rem;">مناسبة لتوثيق الحمام والأعوام</div>
+          </div>
+          <span class="tag">120 د.م</span>
         </div>
-        <span class="badge">مسجّل</span>
+
+        <div class="item-row">
+          <div>
+            <strong>خلطة حبوب وفيتامينات للمربين</strong>
+            <div style="color:#d1fae5; font-size:0.8rem;">تقوية المناعة والنشاط</div>
+          </div>
+          <span class="tag">95 د.م</span>
+        </div>
       </div>
 
-      <div class="bird-card" data-code="MA-2026-002">
-        <div class="bird-info">
-          <h3>رقم الحلقة: MA-2026-002</h3>
-          <p>السلالة: عنبر | الجنس: أنثى | المدينة: الحوز</p>
-          <p>الأب: بدون | الأم: بدون</p>
+      <div id="diarySection" class="card">
+        <h3 class="card-title" style="font-size: 1.15rem; text-align: right;">يوميات المربين (فيديوهات)</h3>
+        <p class="card-sub" style="text-align: right;">مقاطع وتجارب من حياة المربين في المغرب</p>
+
+        <div class="item-row">
+          <div>
+            <strong>جولة صباحية في المسكن وتفقد الحمام</strong>
+            <div style="color:#d1fae5; font-size:0.8rem;">يومية مربي • الحوز</div>
+          </div>
+          <span class="tag">فيديو</span>
         </div>
-        <span class="badge">مسجّل</span>
+
+        <div class="item-row">
+          <div>
+            <strong>كيفاش نرقّم الحمام الصغير ونوثّق نسبو</strong>
+            <div style="color:#d1fae5; font-size:0.8rem;">نصائح عملية • مراكش</div>
+          </div>
+          <span class="tag">فيديو</span>
+        </div>
       </div>
     </div>
   </div>
 
+  <!-- نافذة حسابي ورمز التحقق -->
+  <div id="accountModal" class="modal-backdrop">
+    <div class="modal-card">
+      <h3 class="card-title" style="font-size: 1.15rem; text-align: right;">حسابي والتحقق بالهاتف</h3>
+      <p class="card-sub" style="text-align: right;">أدخل رقم هاتفك لتسجيل الدخول وتفعيل الحساب</p>
+
+      <div class="form-group">
+        <label for="accPhone">رقم الهاتف</label>
+        <input type="text" id="accPhone" placeholder="مثال: 06XXXXXXXX" />
+      </div>
+
+      <button type="button" class="btn-search" style="margin-bottom:0.7rem;" onclick="sendDemoOtp()">إرسال رمز التحقق</button>
+
+      <div class="form-group">
+        <label for="accOtp">رمز التحقق (OTP)</label>
+        <input type="text" id="accOtp" placeholder="أدخل الرمز المرسل" />
+      </div>
+
+      <div class="row-2">
+        <button type="button" class="btn-save" onclick="loginDemo()">دخول لحسابي</button>
+        <button type="button" class="btn-bdoun" onclick="closeAccountModal()">إغلاق</button>
+      </div>
+
+      <div id="accStatus" class="result-box"></div>
+    </div>
+  </div>
+
   <footer>
-    &copy; 2026 7mamy.ma - جميع الحقوق محفوظة لمربي الحمام
+    7mamy.ma — منصة ترقيم الحمام والبحث بالرقم في المغرب
   </footer>
 
   <script>
-    function searchBird() {
-      const input = document.getElementById("searchInput").value.trim().toUpperCase();
-      const cards = document.querySelectorAll(".bird-card");
-      let found = false;
+    const sampleBirds = [
+      {
+        ringSerial: "MA-2026-001",
+        birdName: "البرق",
+        ringColor: "أخضر",
+        ringYear: "2026",
+        breed: "زاجل",
+        city: "مراكش",
+        father: "MA-2024-112",
+        mother: "بدون",
+        phone: "0600000001"
+      },
+      {
+        ringSerial: "3945",
+        birdName: "السلطان",
+        ringColor: "أزرق",
+        ringYear: "2026",
+        breed: "عنبر",
+        city: "الحوز",
+        father: "بدون",
+        mother: "بدون",
+        phone: "0600000002"
+      }
+    ];
 
-      cards.forEach(card => {
-        const code = card.getAttribute("data-code").toUpperCase();
-        if (input === "" || code.includes(input)) {
-          card.style.display = "flex";
-          found = true;
-        } else {
-          card.style.display = "none";
-        }
-      });
+    function fillBdoun(id) {
+      document.getElementById(id).value = "بدون";
+    }
 
-      if (!found) {
-        alert("ما لقيناش حمامة بهاد الرقم حالياً.");
+    function quickSearch() {
+      const code = document.getElementById("searchRing").value.trim().toLowerCase();
+      const saved = JSON.parse(localStorage.getItem("7mamy_birds") || "[]");
+      const all = [...saved, ...sampleBirds];
+      const box = document.getElementById("searchResult");
+
+      const match = all.find(b => (b.ringSerial || "").toLowerCase().includes(code) && code !== "");
+      box.style.display = "block";
+
+      if (match) {
+        box.innerHTML = `
+          <strong>تم العثور على الحمامة: ${match.ringSerial}</strong><br/>
+          الاسم: ${match.birdName || "غير محدد"} | السلالة: ${match.breed} | المدينة: ${match.city || "غير محددة"}<br/>
+          الأب: ${match.father || "بدون"} | الأم: ${match.mother || "بدون"} | الهاتف: ${match.phone || "غير متوفر"}
+        `;
+      } else {
+        box.innerHTML = `لا توجد حمامة مطابقة لهذا الرقم حالياً. جرّب البحث عن <strong>3945</strong> أو <strong>MA-2026-001</strong>.`;
+      }
+    }
+
+    function handleHomeRegister(e) {
+      e.preventDefault();
+      const fatherRaw = document.getElementById("fatherInput").value.trim();
+      const motherRaw = document.getElementById("motherInput").value.trim();
+
+      const bird = {
+        birdName: document.getElementById("birdName").value.trim(),
+        ringColor: document.getElementById("ringColor").value,
+        ringYear: document.getElementById("ringYear").value.trim() || "2026",
+        ringSerial: document.getElementById("ringSerial").value.trim(),
+        city: document.getElementById("cityInput").value.trim() || "غير محددة",
+        breed: document.getElementById("breedInput").value.trim(),
+        father: fatherRaw === "" ? "بدون" : fatherRaw,
+        mother: motherRaw === "" ? "بدون" : motherRaw,
+        phone: document.getElementById("phoneInput").value.trim()
+      };
+
+      const saved = JSON.parse(localStorage.getItem("7mamy_birds") || "[]");
+      saved.unshift(bird);
+      localStorage.setItem("7mamy_birds", JSON.stringify(saved));
+
+      const box = document.getElementById("saveResult");
+      box.style.display = "block";
+      box.innerHTML = `تم تسجيل الحمامة رقم <strong>${bird.ringSerial}</strong> (الأب: ${bird.father} | الأم: ${bird.mother}).`;
+      document.getElementById("homeForm").reset();
+    }
+
+    function openAccountModal() {
+      document.getElementById("accountModal").style.display = "flex";
+    }
+
+    function closeAccountModal() {
+      document.getElementById("accountModal").style.display = "none";
+    }
+
+    function sendDemoOtp() {
+      const phone = document.getElementById("accPhone").value.trim();
+      const st = document.getElementById("accStatus");
+      st.style.display = "block";
+      if (!phone) {
+        st.textContent = "دخل رقم الهاتف أولاً.";
+        return;
+      }
+      st.textContent = "تم إرسال رمز تحقق تجريبي إلى " + phone + " (الرمز التجريبي: 1234).";
+    }
+
+    function loginDemo() {
+      const phone = document.getElementById("accPhone").value.trim();
+      const otp = document.getElementById("accOtp").value.trim();
+      const st = document.getElementById("accStatus");
+      st.style.display = "block";
+      if (phone && otp) {
+        localStorage.setItem("7mamy_user_phone", phone);
+        st.textContent = "مرحباً بك في حسابك (" + phone + ").";
+      } else {
+        st.textContent = "عمر رقم الهاتف ورمز التحقق.";
       }
     }
   </script>
 
 </body>
-  </html>
-  
+</html>
