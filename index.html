@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7mamy.ma | منصة تسجيل وترقيم الحمام</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 1.8rem;
+      margin-bottom: 0.3rem;
+    }
+    header p {
+      font-size: 0.95rem;
+      color: #cbd5e1;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      background-color: #ffffff;
+      padding: 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    nav a.active, nav a:hover {
+      background-color: #eff6ff;
+    }
+    .container {
+      max-width: 800px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .hero-box {
+      background-color: #ffffff;
+      padding: 1.5rem;
+      border-radius: 12px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      text-align: center;
+      margin-bottom: 1.5rem;
+    }
+    .hero-box h2 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+      color: #0f172a;
+    }
+    .hero-box p {
+      color: #475569;
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+    .search-bar {
+      display: flex;
+      gap: 0.5rem;
+      max-width: 500px;
+      margin: 0 auto 1rem auto;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 0.75rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .search-bar button {
+      background-color: #1e3a8a;
+      color: #ffffff;
+      border: none;
+      padding: 0 1.2rem;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .btn-primary {
+      display: inline-block;
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.75rem 1.4rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.95rem;
+    }
+    .section-title {
+      font-size: 1.15rem;
+      margin-bottom: 0.8rem;
+      color: #0f172a;
+    }
+    .bird-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .bird-info h3 {
+      font-size: 1.05rem;
+      color: #1e3a8a;
+    }
+    .bird-info p {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 0.3rem 0.7rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>7mamy.ma</h1>
+    <p>منصة تسجيل وترقيم الحمام وتوثيق السلالات للمربين</p>
+  </header>
+
+  <nav>
+    <a href="index.html" class="active">الرئيسية</a>
+    <a href="register.html">تسجيل حمامة</a>
+    <a href="birds.html">سجل الحمام</a>
+  </nav>
+
+  <div class="container">
+    <div class="hero-box">
+      <h2>قلّب برقم الحلقة أو سجّل حمامك دابا</h2>
+      <p>وثّق كل حمامة برقم خاص، سجل السلالة والمدينة، واختار الأبوين أو "بدون" إلى ما كانوش معروفين.</p>
+      
+      <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="أدخل رقم الحمامة (مثال: MA-2026-001)" />
+        <button onclick="searchBird()">بحث</button>
+      </div>
+
+      <a href="register.html" class="btn-primary">+ تسجيل حمامة جديدة</a>
+    </div>
+
+    <h3 class="section-title">آخر الحمام المسجّل (نماذج تجريبية)</h3>
+
+    <div id="birdsList">
+      <div class="bird-card" data-code="MA-2026-001">
+        <div class="bird-info">
+          <h3>رقم الحلقة: MA-2026-001</h3>
+          <p>السلالة: زاجل | الجنس: ذكر | المدينة: مراكش</p>
+          <p>الأب: MA-2024-112 | الأم: بدون</p>
+        </div>
+        <span class="badge">مسجّل</span>
+      </div>
+
+      <div class="bird-card" data-code="MA-2026-002">
+        <div class="bird-info">
+          <h3>رقم الحلقة: MA-2026-002</h3>
+          <p>السلالة: عنبر | الجنس: أنثى | المدينة: الحوز</p>
+          <p>الأب: بدون | الأم: بدون</p>
+        </div>
+        <span class="badge">مسجّل</span>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    &copy; 2026 7mamy.ma - جميع الحقوق محفوظة لمربي الحمام
+  </footer>
+
+  <script>
+    function searchBird() {
+      const input = document.getElementById("searchInput").value.trim().toUpperCase();
+      const cards = document.querySelectorAll(".bird-card");
+      let found = false;
+
+      cards.forEach(card => {
+        const code = card.getAttribute("data-code").toUpperCase();
+        if (input === "" || code.includes(input)) {
+          card.style.display = "flex";
+          found = true;
+        } else {
+          card.style.display = "none";
+        }
+      });
+
+      if (!found) {
+        alert("ما لقيناش حمامة بهاد الرقم حالياً.");
+      }
+    }
+  </script>
+
+</body>
+  </html>
+  
