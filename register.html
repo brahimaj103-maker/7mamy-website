@@ -12,130 +12,158 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     body {
-      background-color: #f4f6f9;
-      color: #1e293b;
+      background-color: #163a2b;
+      color: #ecfdf5;
       line-height: 1.6;
     }
     header {
-      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      background-color: #112e22;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 0.9rem 1.2rem;
+    }
+    .nav-wrap {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .brand-title {
+      font-size: 1.25rem;
+      font-weight: 800;
       color: #ffffff;
-      padding: 1.2rem 1rem;
-      text-align: center;
     }
-    header h1 {
-      font-size: 1.7rem;
-      margin-bottom: 0.25rem;
-    }
-    header p {
-      font-size: 0.92rem;
-      color: #cbd5e1;
+    .brand-sub {
+      font-size: 0.78rem;
+      color: #a7f3d0;
     }
     nav {
       display: flex;
-      justify-content: center;
-      gap: 0.8rem;
-      background-color: #ffffff;
-      padding: 0.7rem;
-      border-bottom: 1px solid #e2e8f0;
+      align-items: center;
+      gap: 0.45rem;
       flex-wrap: wrap;
     }
     nav a {
       text-decoration: none;
-      color: #1e3a8a;
+      color: #e2e8f0;
+      font-size: 0.86rem;
       font-weight: 600;
-      padding: 0.4rem 0.9rem;
-      border-radius: 6px;
-      font-size: 0.9rem;
+      padding: 0.38rem 0.75rem;
+      border-radius: 7px;
     }
-    nav a.active, nav a:hover {
-      background-color: #eff6ff;
+    nav a:hover, nav a.active {
+      background-color: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
     }
     .container {
-      max-width: 650px;
+      max-width: 720px;
       margin: 1.5rem auto;
       padding: 0 1rem;
     }
-    .form-card {
-      background-color: #ffffff;
-      padding: 1.5rem;
-      border-radius: 12px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+    .card {
+      background-color: #1f4c39;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      padding: 1.4rem;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
     }
-    .form-card h2 {
-      font-size: 1.25rem;
-      margin-bottom: 1rem;
-      color: #0f172a;
+    .card-title {
+      text-align: center;
+      font-size: 1.35rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 0.25rem;
+    }
+    .card-sub {
+      text-align: center;
+      font-size: 0.88rem;
+      color: #d1fae5;
+      margin-bottom: 1.15rem;
     }
     .form-group {
-      margin-bottom: 1rem;
+      margin-bottom: 0.8rem;
+    }
+    .row-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.55rem;
+    }
+    .row-2 {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 0.55rem;
+    }
+    @media (max-width: 560px) {
+      .row-3, .row-2 {
+        grid-template-columns: 1fr;
+      }
     }
     label {
       display: block;
-      font-weight: 600;
-      margin-bottom: 0.35rem;
-      font-size: 0.92rem;
-      color: #1e293b;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: #ecfdf5;
+      margin-bottom: 0.25rem;
     }
     input, select {
       width: 100%;
-      padding: 0.7rem;
-      border: 1px solid #cbd5e1;
+      padding: 0.62rem 0.72rem;
       border-radius: 8px;
-      font-size: 0.95rem;
+      border: 1px solid #cbd5e1;
       background-color: #ffffff;
+      color: #0f172a;
+      font-size: 0.9rem;
     }
-    .parent-row {
+    .parent-box {
       display: flex;
-      gap: 0.5rem;
-      align-items: center;
+      gap: 0.35rem;
     }
-    .parent-row input {
+    .parent-box input {
       flex: 1;
     }
     .btn-bdoun {
       background-color: #e2e8f0;
       color: #0f172a;
-      border: 1px solid #cbd5e1;
-      padding: 0.7rem 0.9rem;
+      border: none;
       border-radius: 8px;
-      font-weight: bold;
+      padding: 0 0.65rem;
+      font-size: 0.8rem;
+      font-weight: 700;
       cursor: pointer;
-      white-space: nowrap;
-      font-size: 0.88rem;
     }
-    .btn-bdoun:hover {
-      background-color: #cbd5e1;
-    }
-    .btn-submit {
+    .btn-save {
       width: 100%;
-      background-color: #16a34a;
+      background-color: #10b981;
       color: #ffffff;
       border: none;
-      padding: 0.85rem;
-      border-radius: 8px;
-      font-size: 1rem;
-      font-weight: bold;
-      cursor: pointer;
-      margin-top: 0.5rem;
-    }
-    .msg {
-      margin-top: 1rem;
       padding: 0.8rem;
       border-radius: 8px;
-      display: none;
-      font-size: 0.92rem;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 0.45rem;
     }
-    .msg.success {
-      display: block;
-      background-color: #dcfce7;
-      color: #166534;
-      border: 1px solid #86efac;
+    .result-box {
+      margin-top: 0.9rem;
+      background-color: #143628;
+      border: 1px solid rgba(16, 185, 129, 0.45);
+      border-radius: 8px;
+      padding: 0.8rem;
+      font-size: 0.88rem;
+      display: none;
+    }
+    .result-box a {
+      color: #6ee7b7;
+      font-weight: 700;
     }
     footer {
       text-align: center;
-      padding: 1.5rem 1rem;
-      color: #64748b;
-      font-size: 0.85rem;
+      padding: 1.4rem 1rem;
+      color: #a7f3d0;
+      font-size: 0.82rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
       margin-top: 2rem;
     }
   </style>
@@ -143,105 +171,130 @@
 <body>
 
   <header>
-    <h1>7mamy.ma</h1>
-    <p>تسجيل حمامة جديدة وتوثيق رقم الحلقة والنسب</p>
+    <div class="nav-wrap">
+      <div>
+        <div class="brand-title">7mamy.ma</div>
+        <div class="brand-sub">منصة ترقيم الحمام بالمغرب</div>
+      </div>
+
+      <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="register.html" class="active">تسجيل حمامة</a>
+        <a href="birds.html">سجل الحمام</a>
+      </nav>
+    </div>
   </header>
 
-  <nav>
-    <a href="index.html">الرئيسية</a>
-    <a href="register.html" class="active">تسجيل حمامة</a>
-    <a href="birds.html">سجل الحمام</a>
-  </nav>
-
   <div class="container">
-    <div class="form-card">
-      <h2>استمارة تسجيل حمامة</h2>
+    <div class="card">
+      <h1 class="card-title">تسجيل حمامة جديدة</h1>
+      <p class="card-sub">وثّق رقم الخاتم، السلالة، الأبوين (أو "بدون")، ومعلومات التواصل</p>
 
-      <form id="birdForm" onsubmit="saveBird(event)">
+      <form id="regForm" onsubmit="saveNewBird(event)">
         <div class="form-group">
-          <label for="ringCode">رقم الحلقة / الترقيم *</label>
-          <input type="text" id="ringCode" required placeholder="مثال: MA-2026-003" />
+          <label for="birdName">اسم الحمامة</label>
+          <input type="text" id="birdName" placeholder="مثال: البرق، السلطان، السهم..." />
         </div>
 
-        <div class="form-group">
-          <label for="breed">السلالة / النوع *</label>
-          <input type="text" id="breed" required placeholder="مثال: زاجل، عنبر، بلدي..." />
+        <div class="row-3 form-group">
+          <div>
+            <label for="ringColor">لون الخاتم</label>
+            <select id="ringColor">
+              <option value="أخضر">أخضر</option>
+              <option value="أزرق">أزرق</option>
+              <option value="أحمر">أحمر</option>
+              <option value="أسود">أسود</option>
+            </select>
+          </div>
+          <div>
+            <label for="ringYear">سنة الخاتم</label>
+            <input type="text" id="ringYear" placeholder="مثال: 2026" />
+          </div>
+          <div>
+            <label for="ringSerial">رقم الخاتم *</label>
+            <input type="text" id="ringSerial" required placeholder="مثال: 3945" />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="sex">الجنس *</label>
-          <select id="sex" required>
-            <option value="">اختر الجنس</option>
-            <option value="ذكر">ذكر</option>
-            <option value="أنثى">أنثى</option>
-          </select>
+        <div class="row-2 form-group">
+          <div>
+            <label for="cityInput">المدينة / الإقليم</label>
+            <input type="text" id="cityInput" placeholder="مثال: مراكش، الحوز..." />
+          </div>
+          <div>
+            <label for="breedInput">نوع / سلالة الحمامة *</label>
+            <input type="text" id="breedInput" required placeholder="مثال: زاجل، عنبر..." />
+          </div>
         </div>
 
-        <div class="form-group">
-          <label for="father">رقم الأب (أو اكتب "بدون")</label>
-          <div class="parent-row">
-            <input type="text" id="father" placeholder="رقم حلقة الأب أو بدون" />
-            <button type="button" class="btn-bdoun" onclick="setBdoun('father')">بدون</button>
+        <div class="row-2 form-group">
+          <div>
+            <label for="fatherInput">رقم الأب (أو بدون)</label>
+            <div class="parent-box">
+              <input type="text" id="fatherInput" placeholder="رقم الأب أو بدون" />
+              <button type="button" class="btn-bdoun" onclick="setBdoun('fatherInput')">بدون</button>
+            </div>
+          </div>
+          <div>
+            <label for="motherInput">رقم الأم (أو بدون)</label>
+            <div class="parent-box">
+              <input type="text" id="motherInput" placeholder="رقم الأم أو بدون" />
+              <button type="button" class="btn-bdoun" onclick="setBdoun('motherInput')">بدون</button>
+            </div>
           </div>
         </div>
 
         <div class="form-group">
-          <label for="mother">رقم الأم (أو اكتب "بدون")</label>
-          <div class="parent-row">
-            <input type="text" id="mother" placeholder="رقم حلقة الأم أو بدون" />
-            <button type="button" class="btn-bdoun" onclick="setBdoun('mother')">بدون</button>
-          </div>
+          <label for="phoneInput">رقم الهاتف / واتساب للتواصل</label>
+          <input type="text" id="phoneInput" placeholder="مثال: 06XXXXXXXX" />
         </div>
 
-        <div class="form-group">
-          <label for="city">المدينة / المنطقة</label>
-          <input type="text" id="city" placeholder="مثال: مراكش، الحوز..." />
-        </div>
-
-        <button type="submit" class="btn-submit">حفظ تسجيل الحمامة</button>
+        <button type="submit" class="btn-save">حفظ وتسجيل الحمامة</button>
       </form>
 
-      <div id="statusMsg" class="msg"></div>
+      <div id="regMsg" class="result-box"></div>
     </div>
   </div>
 
   <footer>
-    &copy; 2026 7mamy.ma - منصة مربي الحمام
+    7mamy.ma — منصة ترقيم الحمام والبحث بالرقم في المغرب
   </footer>
 
   <script>
-    function setBdoun(fieldId) {
-      document.getElementById(fieldId).value = "بدون";
+    function setBdoun(id) {
+      document.getElementById(id).value = "بدون";
     }
 
-    function saveBird(event) {
-      event.preventDefault();
-
-      const ringCode = document.getElementById("ringCode").value.trim();
-      const breed = document.getElementById("breed").value.trim();
-      const sex = document.getElementById("sex").value;
-      const fatherVal = document.getElementById("father").value.trim();
-      const motherVal = document.getElementById("mother").value.trim();
-      const cityVal = document.getElementById("city").value.trim();
+    function saveNewBird(e) {
+      e.preventDefault();
+      const fatherRaw = document.getElementById("fatherInput").value.trim();
+      const motherRaw = document.getElementById("motherInput").value.trim();
 
       const bird = {
-        ringCode,
-        breed,
-        sex,
-        father: fatherVal === "" ? "بدون" : fatherVal,
-        mother: motherVal === "" ? "بدون" : motherVal,
-        city: cityVal === "" ? "غير محددة" : cityVal
+        birdName: document.getElementById("birdName").value.trim(),
+        ringColor: document.getElementById("ringColor").value,
+        ringYear: document.getElementById("ringYear").value.trim() || "2026",
+        ringSerial: document.getElementById("ringSerial").value.trim(),
+        city: document.getElementById("cityInput").value.trim() || "غير محددة",
+        breed: document.getElementById("breedInput").value.trim(),
+        father: fatherRaw === "" ? "بدون" : fatherRaw,
+        mother: motherRaw === "" ? "بدون" : motherRaw,
+        phone: document.getElementById("phoneInput").value.trim()
       };
 
       const saved = JSON.parse(localStorage.getItem("7mamy_birds") || "[]");
       saved.unshift(bird);
       localStorage.setItem("7mamy_birds", JSON.stringify(saved));
 
-      const msg = document.getElementById("statusMsg");
-      msg.className = "msg success";
-      msg.textContent = `تم تسجيل الحمامة برقم (${bird.ringCode}) بنجاح — الأب: ${bird.father} | الأم: ${bird.mother}`;
+      const msg = document.getElementById("regMsg");
+      msg.style.display = "block";
+      msg.innerHTML = `
+        تم تسجيل الحمامة <strong>${bird.birdName ? bird.birdName + " - " : ""}${bird.ringSerial}</strong> بنجاح
+        (الأب: ${bird.father} | الأم: ${bird.mother}).
+        <a href="birds.html">شوفها في سجل الحمام</a>.
+      `;
 
-      document.getElementById("birdForm").reset();
+      document.getElementById("regForm").reset();
     }
   </script>
 
