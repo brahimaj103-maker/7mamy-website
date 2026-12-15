@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>7mamy.ma | سجل الحمام المسجّل</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    body {
+      background-color: #f4f6f9;
+      color: #1e293b;
+      line-height: 1.6;
+    }
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #ffffff;
+      padding: 1.2rem 1rem;
+      text-align: center;
+    }
+    header h1 {
+      font-size: 1.7rem;
+      margin-bottom: 0.25rem;
+    }
+    header p {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 0.8rem;
+      background-color: #ffffff;
+      padding: 0.7rem;
+      border-bottom: 1px solid #e2e8f0;
+      flex-wrap: wrap;
+    }
+    nav a {
+      text-decoration: none;
+      color: #1e3a8a;
+      font-weight: 600;
+      padding: 0.4rem 0.9rem;
+      border-radius: 6px;
+      font-size: 0.9rem;
+    }
+    nav a.active, nav a:hover {
+      background-color: #eff6ff;
+    }
+    .container {
+      max-width: 800px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.2rem;
+    }
+    .top-bar input {
+      flex: 1;
+      min-width: 220px;
+      padding: 0.7rem;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+    .btn-add {
+      background-color: #16a34a;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 0.7rem 1.1rem;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 0.9rem;
+    }
+    .bird-card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-bottom: 0.9rem;
+      border: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+    .bird-info h3 {
+      font-size: 1.05rem;
+      color: #1e3a8a;
+      margin-bottom: 0.2rem;
+    }
+    .bird-info p {
+      font-size: 0.88rem;
+      color: #475569;
+    }
+    .badge {
+      background-color: #e0f2fe;
+      color: #0369a1;
+      padding: 0.3rem 0.75rem;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+    .empty-msg {
+      text-align: center;
+      padding: 2rem;
+      background-color: #ffffff;
+      border-radius: 10px;
+      color: #64748b;
+    }
+    footer {
+      text-align: center;
+      padding: 1.5rem 1rem;
+      color: #64748b;
+      font-size: 0.85rem;
+      margin-top: 2rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>7mamy.ma</h1>
+    <p>سجل الحمام المسجّل والأرقام التسلسلية</p>
+  </header>
+
+  <nav>
+    <a href="index.html">الرئيسية</a>
+    <a href="register.html">تسجيل حمامة</a>
+    <a href="birds.html" class="active">سجل الحمام</a>
+  </nav>
+
+  <div class="container">
+    <div class="top-bar">
+      <input type="text" id="filterInput" onkeyup="renderBirds()" placeholder="ابحث برقم الحلقة أو السلالة أو المدينة..." />
+      <a href="register.html" class="btn-add">+ إضافة حمامة</a>
+    </div>
+
+    <div id="recordsContainer"></div>
+  </div>
+
+  <footer>
+    &copy; 2026 7mamy.ma - جميع الحقوق محفوظة لمربي الحمام
+  </footer>
+
+  <script>
+    const defaultBirds = [
+      {
+        ringCode: "MA-2026-001",
+        breed: "زاجل",
+        sex: "ذكر",
+        father: "MA-2024-112",
+        mother: "بدون",
+        city: "مراكش"
+      },
+      {
+        ringCode: "MA-2026-002",
+        breed: "عنبر",
+        sex: "أنثى",
+        father: "بدون",
+        mother: "بدون",
+        city: "الحوز"
+      }
+    ];
+
+    function renderBirds() {
+      const query = document.getElementById("filterInput").value.trim().toLowerCase();
+      const saved = JSON.parse(localStorage.getItem("7mamy_birds") || "[]");
+      const allBirds = [...saved, ...defaultBirds];
+      const container = document.getElementById("recordsContainer");
+
+      const filtered = allBirds.filter(b =>
+        b.ringCode.toLowerCase().includes(query) ||
+        b.breed.toLowerCase().includes(query) ||
+        b.city.toLowerCase().includes(query)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<div class="empty-msg">لا توجد نتائج مطابقة للبحث حالياً.</div>';
+        return;
+      }
+
+      container.innerHTML = filtered.map(bird => `
+        <div class="bird-card">
+          <div class="bird-info">
+            <h3>رقم الحلقة: ${bird.ringCode}</h3>
+            <p>السلالة: ${bird.breed} | الجنس: ${bird.sex} | المدينة: ${bird.city}</p>
+            <p>الأب: ${bird.father} | الأم: ${bird.mother}</p>
+          </div>
+          <span class="badge">موثّق</span>
+        </div>
+      `).join("");
+    }
+
+    renderBirds();
+  </script>
+
+</body>
+</html>
